@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Structure - Rhema Institute</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/Rhema.jpg">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="View the fee structure for courses at Rhema Institute, Kiambu Campus. Affordable IT, Design, Business, and more.">
+  <meta name="keywords" content="Rhema Institute, Kiambu, fee structure, course fees, IT courses, graphic design, business management, Kenya education">
+  <meta name="author" content="Rhema Institute">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="Fee Structure - Rhema Institute">
+  <meta property="og:description" content="Explore affordable course fees at Rhema Institute, Kiambu Campus.">
+  <meta property="og:image" content="img/Rhema.jpg">
+  <meta property="og:url" content="https://www.rhema.co.ke/fees.html">
+  <meta property="og:type" content="website">
+  <!-- Twitter Card -->
+  <meta name="twitter:title" content="Fee Structure - Rhema Institute">
+  <meta name="twitter:description" content="Check out the fee structure for courses at Rhema Institute, Kiambu Campus.">
+  <meta name="twitter:image" content="img/Rhema.jpg">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* Offer Banner */
+    .offer-banner {
+      background: #e12e34;
+      color: #ffffff;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1001;
+    }
+
+    .offer-slider {
+      display: inline-block;
+      animation: slideOffers 15s linear infinite;
+    }
+
+    .offer-item {
+      display: inline-block;
+      margin: 0 40px;
+    }
+
+    @keyframes slideOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 40px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu li {
+      position: relative;
+    }
+
+    .nav-menu li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .nav-menu li a:hover {
+      color: #e12e34;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #e12e34;
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(0, 0, 0, 0.95);
+      list-style: none;
+      padding: 10px 0;
+      min-width: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      z-index: 1000;
+    }
+
+    .nav-menu li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown li {
+      padding: 10px 20px;
+    }
+
+    .dropdown li a {
+      font-size: 1rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .dropdown li a:hover {
+      color: #e12e34;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      z-index: 1002;
+    }
+
+    /* Fee Structure Section */
+    #fees {
+      padding: 80px 20px;
+      background: #f9f9f9;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    #fees h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .search-bar {
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 50px;
+      font-size: 1rem;
+      color: #333;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .search-bar input:focus {
+      border-color: #e12e34;
+    }
+
+    .fees-table {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .fees-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .fees-table th,
+    .fees-table td {
+      padding: 15px;
+      text-align: left;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .fees-table th {
+      background: #00aae8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .fees-table tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .fees-table tr:hover {
+      background: #e0f7ff;
+    }
+
+    /* Additional Info Section */
+    .additional-info {
+      max-width: 1200px;
+      margin: 40px auto;
+      text-align: left;
+    }
+
+    .additional-info h3 {
+      font-size: 1.8rem;
+      color: #00aae8;
+      margin-bottom: 15px;
+    }
+
+    .additional-info p,
+    .additional-info li {
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .additional-info ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .additional-info ul li {
+      position: relative;
+      margin-bottom: 10px;
+      padding-left: 25px;
+    }
+
+    .additional-info ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #00aae8;
+      font-weight: bold;
+    }
+
+    /* WhatsApp Icon */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1002;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content h2 {
+      font-size: 2rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: #e12e34;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #00aae8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 40px);
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding-top: 60px;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+
+      .nav-menu li a {
+        font-size: 1.5rem;
+      }
+
+      .dropdown {
+        position: static;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0;
+      }
+
+      .dropdown li {
+        padding: 10px 0;
+      }
+
+      .nav-menu li:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      #fees h2 {
+        font-size: 2rem;
+      }
+
+      .fees-table {
+        overflow-x: auto;
+      }
+
+      .fees-table th,
+      .fees-table td {
+        font-size: 0.9rem;
+        padding: 10px;
+      }
+
+      .additional-info h3 {
+        font-size: 1.5rem;
+      }
+
+      .additional-info p,
+      .additional-info li {
+        font-size: 1rem;
+      }
+
+      .offer-banner {
+        font-size: 0.8rem;
+      }
+
+      .whatsapp-float a {
+        width: 50px;
+        height: 50px;
+      }
+
+      .whatsapp-float img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offer Banner -->
+  <div class="offer-banner">
+    <div class="offer-slider">
+      <span class="offer-item">Graphic Design Course – Ksh. 6,000/month: Master CorelDraw, Photoshop, and more!</span>
+      <span class="offer-item">3D Animation Course – Ksh. 8,000/month: Learn 3D Modeling, Animation, and Rendering!</span>
+      <span class="offer-item">Flexible Fee Payment: Pay monthly or per semester!</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="logo" aria-label="Rhema Institute Home">
+        <img src="img/Rhema.jpg" alt="Rhema Institute Logo">
+      </a>
+      <span class="hamburger" aria-label="Toggle navigation menu">☰</span>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li>
+          <a href="#courses">Courses</a>
+          <ul class="dropdown">
+            <li><a href="courses/Web.html">Web, Computer & IT Courses</a></li>
+            <li><a href="courses/Cyber.html">Cyber Security</a></li>
+            <li><a href="courses/Data.html">Data & Analytics</a></li>
+            <li><a href="courses/Design.html">Design & Creative Media</a></li>
+            <li><a href="courses/Business.html">Business & Management</a></li>
+            <li><a href="courses/Eng.html">Technical & Engineering</a></li>
+          </ul>
+        </li>
+        <li><a href="fees.html" aria-current="page">Fee Structure</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Fee Structure Section -->
+  <section id="fees">
+    <h2>Rhema Institute Fees Structure</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by course name or price...">
+    </div>
+    <div class="fees-table">
+      <table id="feesTable">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Course Name</th>
+            <th>Duration</th>
+            <th>Fees (Ksh)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>RC210</td><td>Computer Application Packages</td><td>1 Month</td><td>5,000</td></tr>
+          <tr><td>RC300</td><td>CorelDRAW</td><td>1 Month</td><td>6,000</td></tr>
+          <tr><td>RC301</td><td>Adobe Illustrator</td><td>1 Month</td><td>6,000</td></tr>
+          <tr><td>RC302</td><td>Adobe Photoshop</td><td>1 Month</td><td>6,000</td></tr>
+          <tr><td>RC303</td><td>Adobe Indesign</td><td>1 Month</td><td>6,000</td></tr>
+          <tr><td>RC203</td><td>Digital Marketing</td><td>6 Months</td><td>19,500 per semester</td></tr>
+          <tr><td>RC304</td><td>Adobe Premiere</td><td>2 Months</td><td>13,000</td></tr>
+          <tr><td>RC305</td><td>Computer Aided Design (ArchiCAD)</td><td>2 Months</td><td>14,500</td></tr>
+          <tr><td>RC306</td><td>Computer Aided Design (AutoCAD)</td><td>2 Months</td><td>14,500</td></tr>
+          <tr><td>RC101</td><td>QuickBooks</td><td>1 Month</td><td>12,000</td></tr>
+          <tr><td>RC243</td><td>Soft Skills</td><td>2 Months</td><td>12,000</td></tr>
+          <tr><td>RC307</td><td>Motion Graphics</td><td>3 Months</td><td>24,000</td></tr>
+          <tr><td>RC309</td><td>Mobile Phone Repair Course – Hardware & Software</td><td>3 Months</td><td>18,000</td></tr>
+          <tr><td>RC310</td><td>Certificate in Graphic Design - Level I</td><td>3 Months</td><td>18,000</td></tr>
+          <tr><td>RC400</td><td>Certified Computer Proficiency Professional (CCPP)</td><td>2 Months</td><td>14,500</td></tr>
+          <tr><td>RC309</td><td>Certificate in Web Design</td><td>3 Months</td><td>24,000</td></tr>
+          <tr><td>RC308</td><td>Business Information Communication Technology (BICT)</td><td>12 Months</td><td>18,000 per Semester</td></tr>
+          <tr><td>RC309</td><td>Certificate in Web Design & Programming</td><td>6 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC310</td><td>Certificate in Graphic Design - Level II</td><td>6 Months</td><td>18,500 per semester</td></tr>
+          <tr><td>RC311</td><td>Certificate in Graphic Design - Level III</td><td>12 Months</td><td>20,000 per semester</td></tr>
+          <tr><td>RC313</td><td>Certificate in Interior Design</td><td>12 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC314</td><td>Certificate in 3D Animation</td><td>12 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC318</td><td>Certificate in Motion Graphics</td><td>6 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC321</td><td>Certificate in Digital Photography</td><td>6 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC315</td><td>Certificate in Video Production</td><td>9 Months</td><td>22,000 per semester</td></tr>
+          <tr><td>RC316</td><td>Certificate in Video Production & Photography</td><td>12 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC317</td><td>Certificate in 3D Epoxy</td><td>3 Months</td><td>24,500 per semester</td></tr>
+          <tr><td>RC403</td><td>Certificate in Information Technology</td><td>12 Months</td><td>18,500 per semester</td></tr>
+          <tr><td>RC404</td><td>Certificate in Cyber Security</td><td>6 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC244</td><td>Certificate in Business Management</td><td>12 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC245</td><td>Certificate in Sales & Marketing</td><td>12 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC246</td><td>Certificate in Front Office Operations</td><td>9 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC247</td><td>Certificate in Customer Service</td><td>12 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC247</td><td>Certificate in Office Administration</td><td>12 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC249</td><td>Certificate in Banking & Finance</td><td>9 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC250</td><td>Certificate in CISCO Networking</td><td>4 Months</td><td>28,000</td></tr>
+          <tr><td>RC251</td><td>Certificate in Community Development & Social Work</td><td>12 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC252</td><td>Certificate in Procurement & Logistics</td><td>12 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC266</td><td>Certificate in Corporate Identity & Vehicle Branding</td><td>3 Months</td><td>18,500</td></tr>
+          <tr><td>RC267</td><td>Certificate in CCTV Installation</td><td>3 Months</td><td>24,000</td></tr>
+          <tr><td>RC292</td><td>Certificate in Architectural Visualization</td><td>9 Months</td><td>24,500 per semester</td></tr>
+          <tr><td>RC293</td><td>Certificate in Data Science</td><td>6 Months</td><td>24,500 per semester</td></tr>
+          <tr><td>RC294</td><td>Certificate in Data Analysis</td><td>6 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC295</td><td>Certificate in Programming</td><td>12 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC322</td><td>Diploma in Graphic Design</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC323</td><td>Diploma in Interior Design</td><td>2 years</td><td>24,500 per semester</td></tr>
+          <tr><td>RC324</td><td>Diploma in 3D Animation</td><td>18 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC251</td><td>Diploma in Business Management</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC252</td><td>Diploma in Sales & Marketing</td><td>18 Months</td><td>18,000 per semester</td></tr>
+          <tr><td>RC252</td><td>Diploma in Information Technology (ICT)</td><td>2 years</td><td>24,000 per semester</td></tr>
+          <tr><td>RC271</td><td>Diploma in Computer Science</td><td>2 years</td><td>24,000 per semester</td></tr>
+          <tr><td>RC272</td><td>Diploma in Software Engineering</td><td>2 years</td><td>24,000 per semester</td></tr>
+          <tr><td>RC253</td><td>Diploma in Banking & Finance</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC254</td><td>Diploma in Human Resource Management</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC255</td><td>Diploma in Community Dev’t & Social Work</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC256</td><td>Diploma in Procurement & Logistics</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC267</td><td>Diploma in Web Design and Programming</td><td>2 years</td><td>24,500 per semester</td></tr>
+          <tr><td>RC268</td><td>Diploma in Front Office Operations</td><td>2 years</td><td>18,000 per semester</td></tr>
+          <tr><td>RC269</td><td>Diploma in Cyber Security</td><td>18 Months</td><td>24,500 per semester</td></tr>
+          <tr><td>RC270</td><td>Diploma in Data Science</td><td>18 Months</td><td>24,500 per semester</td></tr>
+          <tr><td>RC271</td><td>Diploma in Data Analysis</td><td>18 Months</td><td>24,000 per semester</td></tr>
+          <tr><td>RC272</td><td>Diploma in Project Management</td><td>18 Months</td><td>24,500 per semester</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="additional-info">
+      <h3>Other Requirements</h3>
+      <ul>
+        <li>Registration fee – Kshs 1,000</li>
+        <li>Student ID Card – Kshs 500</li>
+        <li>Course Manuals – Kshs 750 each (optional)</li>
+        <li>Graduation fee – To be advised</li>
+      </ul>
+
+      <h3>Payment Options</h3>
+      <ul>
+        <li>Rhema Institute Mpesa Paybill No. 499 0482, Account no. is your Admission Number.</li>
+        <li>Direct Bank Deposit in A/C No. 0640161134226 – Equity Bank</li>
+        <li>Cheques in favor of “Rhema Institute”</li>
+      </ul>
+      <p><strong>NB:</strong> Fees are payable at the beginning of each semester. A good laptop is recommended but not mandatory.</p>
+
+      <h3>Affordable Student Hostels</h3>
+      <p>We offer shared accommodation at Ksh. 4,500 per month, providing a secure and comfortable living environment for our students.</p>
+      <ul>
+        <li>Free WiFi</li>
+        <li>Free electricity</li>
+        <li>Free water</li>
+        <li>Affordable meals</li>
+        <li>A bed & mattress</li>
+        <li>Recreation Center and more</li>
+      </ul>
+      <p>For inquiries, please call/WhatsApp: <a href="tel:+254701344449">0701344449</a>, <a href="tel:+254725122222">0725122222</a></p>
+
+      <h3>Academic Calendars</h3>
+      <p><strong>2025 Academic Calendar:</strong></p>
+      <ul>
+        <li>Semester 1: Opening Tuesday 7th January 2025, Closing: Friday 11th April 2025</li>
+        <li>Semester 2: Opening Tuesday 6th May 2025, Closing: Friday 18th July 2025</li>
+        <li>Semester 3: Opening Tuesday 2nd September 2025, Closing: Friday 5th December 2025</li>
+      </ul>
+      <p><strong>2026 Academic Calendar:</strong></p>
+      <ul>
+        <li>Semester 1: Opening Tuesday 6th January 2026, Closing: Friday 2nd April 2026</li>
+        <li>Semester 2: Opening Tuesday 5th May 2026, Closing: Friday 17th July 2026</li>
+        <li>Semester 3: Opening Tuesday 1st September 2026, Closing: Friday 4th December 2026</li>
+      </ul>
+      <p><strong>2027 Academic Calendar:</strong></p>
+      <ul>
+        <li>Semester 1: Opening Tuesday 12th January 2027, Closing: Friday 9th April 2027</li>
+        <li>Semester 2: Opening Tuesday 10th May 2027, Closing: Friday 23rd July 2027</li>
+        <li>Semester 3: Opening Tuesday 7th September 2027, Closing: Friday 3rd December 2027</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h2>Contact Us</h2>
+      <div class="contact-info">
+        <p>Rhema Institute – Kiambu Campus<br>
+        2nd Floor, Twiga Building, Near Main Stage, Kiambu Town, Kenya</p>
+        <p>📞 <a href="tel:+254725122222" aria-label="Call 0725 122 222">0725 122 222</a> | <a href="tel:+254701344449" aria-label="Call 0701 344 449">0701 344 449</a></p>
+        <p>📧 <a href="mailto:info@rhema.co.ke" aria-label="Email Rhema Institute">info@rhema.co.ke</a></p>
+        <p>🌐 <a href="https://facebook.com/rhema.institute" target="_blank" rel="noopener" aria-label="Visit our Facebook page">Facebook</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Icon -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/254725122222?text=Hello!%20I%27m%20interested%20in%20learning%20more%20about%20Rhema%20Institute%20courses." target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+    </a>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close hamburger menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.textContent = '☰';
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Search Functionality
+    const searchInput = document.getElementById('searchInput');
+    const table = document.getElementById('feesTable');
+    const rows = table.getElementsByTagName('tr');
+
+    searchInput.addEventListener('input', () => {
+      const searchTerm = searchInput.value.toLowerCase();
+      for (let i = 1; i < rows.length; i++) { // Start from 1 to skip header
+        const cells = rows[i].getElementsByTagName('td');
+        const courseName = cells[1].textContent.toLowerCase();
+        const fees = cells[3].textContent.toLowerCase();
+        if (courseName.includes(searchTerm) || fees.includes(searchTerm)) {
+          rows[i].style.display = '';
+        } else {
+          rows[i].style.display = 'none';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

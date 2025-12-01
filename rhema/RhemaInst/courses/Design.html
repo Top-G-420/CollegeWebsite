@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design & Creative Media Courses - Rhema Institute</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../img/Rhema.jpg">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Unleash your creativity with Design & Creative Media courses at Rhema Institute, including Graphic Design, 3D Animation, Interior Design, and more.">
+  <meta name="keywords" content="Rhema Institute, Kiambu, Graphic Design, 3D Animation, Interior Design, Creative Media, Kenya education">
+  <meta name="author" content="Rhema Institute">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="Design & Creative Media Courses - Rhema Institute">
+  <meta property="og:description" content="Master Graphic Design, 3D Animation, and more with Rhema Institute’s Design & Creative Media programs in Kiambu, Kenya.">
+  <meta property="og:image" content="img/Rhema.jpg">
+  <meta property="og:url" content="https://www.rhema.co.ke/courses/Design">
+  <meta property="og:type" content="website">
+  <!-- Twitter Card -->
+  <meta name="twitter:title" content="Design & Creative Media Courses - Rhema Institute">
+  <meta name="twitter:description" content="Create stunning visuals with Rhema Institute’s Design & Creative Media courses in Kiambu, Kenya.">
+  <meta name="twitter:image" content="img/Rhema.jpg">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* Offer Banner */
+    .offer-banner {
+      background: #e12e34;
+      color: #ffffff;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1001;
+    }
+
+    .offer-slider {
+      display: inline-block;
+      animation: slideOffers 15s linear infinite;
+    }
+
+    .offer-item {
+      display: inline-block;
+      margin: 0 40px;
+    }
+
+    @keyframes slideOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 40px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu li {
+      position: relative;
+    }
+
+    .nav-menu li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .nav-menu li a:hover {
+      color: #e12e34;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #e12e34;
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(0, 0, 0, 0.95);
+      list-style: none;
+      padding: 10px 0;
+      min-width: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      z-index: 1000;
+    }
+
+    .nav-menu li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown li {
+      padding: 10px 20px;
+    }
+
+    .dropdown li a {
+      font-size: 1rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .dropdown li a:hover {
+      color: #e12e34;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      z-index: 1002;
+    }
+
+    /* Hero Section */
+    header {
+      position: relative;
+      height: calc(100vh - 80px);
+      width: 100%;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+
+    .hero-slideshow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: slideShow 15s infinite;
+      transform: scale(1.1);
+    }
+
+    .hero-slide:nth-child(1) {
+      background-image: url('../img/Design.jpg');
+      animation-delay: 0s;
+    }
+
+    .hero-slide:nth-child(2) {
+      background-image: url('../img/Design.jpg');
+      animation-delay: 5s;
+    }
+
+    .hero-slide:nth-child(3) {
+      background-image: url('../img/Design.jpg');
+      animation-delay: 10s;
+    }
+
+    @keyframes slideShow {
+      0% { opacity: 0; transform: scale(1.1); }
+      10% { opacity: 1; transform: scale(1); }
+      33.33% { opacity: 1; transform: scale(1); }
+      43.33% { opacity: 0; transform: scale(1.1); }
+      100% { opacity: 0; }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #e12e34;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Courses Section */
+    #courses {
+      padding: 80px 20px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    #courses h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: left;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .course-card h3 {
+      font-size: 1.8rem;
+      color: #00aae8;
+      margin-bottom: 15px;
+    }
+
+    .course-card p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .course-card ul {
+      list-style: none;
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .course-card ul li {
+      position: relative;
+      margin-bottom: 10px;
+      padding-left: 25px;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .course-card ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #00aae8;
+      font-weight: bold;
+    }
+
+    /* Enroll Form Section */
+    #enroll {
+      padding: 80px 20px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    #enroll h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .enroll-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .form-group input[type="submit"] {
+      background: #e12e34;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .form-group input[type="submit"]:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    .fees-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #e12e34;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .fees-link:hover {
+      color: #00aae8;
+    }
+
+    /* WhatsApp Icon */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1002;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content h2 {
+      font-size: 2rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: #e12e34;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #00aae8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 40px);
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding-top: 60px;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+
+      .nav-menu li a {
+        font-size: 1.5rem;
+      }
+
+      .dropdown {
+        position: static;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0;
+      }
+
+      .dropdown li {
+        padding: 10px 0;
+      }
+
+      .nav-menu li:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      #courses h2,
+      #enroll h2 {
+        font-size: 2rem;
+      }
+
+      .course-card h3 {
+        font-size: 1.5rem;
+      }
+
+      .course-card p,
+      .course-card ul li {
+        font-size: 0.9rem;
+      }
+
+      .enroll-form {
+        padding: 20px;
+      }
+
+      .offer-banner {
+        font-size: 0.8rem;
+      }
+
+      .whatsapp-float a {
+        width: 50px;
+        height: 50px;
+      }
+
+      .whatsapp-float img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offer Banner -->
+  <div class="offer-banner">
+    <div class="offer-slider">
+      <span class="offer-item">Graphic Design Diploma – Ksh. 18,000/semester: Create Stunning Visuals!</span>
+      <span class="offer-item">3D Animation Course – Ksh. 24,000/semester: Bring Ideas to Life!</span>
+      <span class="offer-item">Flexible Study Modes: Full-Time, Part-Time, Evening, or Online!</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="../index.html" class="logo" aria-label="Rhema Institute Home">
+        <img src="../img/Rhema.jpg" alt="Rhema Institute Logo">
+      </a>
+      <span class="hamburger" aria-label="Toggle navigation menu">☰</span>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li>
+          <a href="#courses" aria-current="page">Courses</a>
+          <ul class="dropdown">
+            <li><a href="../courses/Web.html">Web, Computer & IT Courses</a></li>
+            <li><a href="../courses/Cyber.html">Cyber Security</a></li>
+            <li><a href="../courses/Data.html">Data & Analytics</a></li>
+            <li><a href="../courses/Design.html">Design & Creative Media</a></li>
+            <li><a href="../courses/Business.html">Business & Management</a></li>
+            <li><a href="../courses/Eng.html">Technical & Engineering</a></li>
+          </ul>
+        </li>
+        <li><a href="../fees.html">Fee Structure</a></li>
+        <li><a href="../register.html">Register</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="hero-slideshow">
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Unleash Your Creativity with Design & Creative Media</h1>
+        <p>Master Graphic Design, 3D Animation, and more to create visuals that captivate the world!</p>
+        <a href="../register.html" class="cta-button">Enroll Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Courses Section -->
+  <section id="courses">
+    <h2>Design & Creative Media: Craft Your Visual Legacy!</h2>
+    <div class="course-grid">
+      <div class="course-card">
+        <h3>Certificate/Diploma in Graphic Design</h3>
+        <p><strong>Duration:</strong> Cert Level I: 3 Months, Level II: 6 Months, Level III: 12 Months | Dip: 2 Years | <strong>Fees:</strong> Cert: Ksh. 18,000–20,000/semester, Dip: Ksh. 18,000/semester</p>
+        <p>Turn your imagination into jaw-dropping visuals! This course dives into the art and science of graphic design, teaching you to create logos, posters, and digital art that stand out.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master tools like Adobe Photoshop, Illustrator, and CorelDRAW.</li>
+          <li>Design logos, branding materials, and marketing visuals.</li>
+          <li>Create digital and print media with professional finesse.</li>
+          <li>Build a portfolio to showcase your creative prowess.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Businesses, from startups to global brands, need eye-catching designs to capture attention, making graphic designers highly sought after.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Graphic Designer</li>
+          <li>Branding Specialist</li>
+          <li>UI/UX Designer</li>
+          <li>Freelance Creative</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate/Diploma in Interior Design</h3>
+        <p><strong>Duration:</strong> Cert: 12 Months | Dip: 2 Years | <strong>Fees:</strong> Cert: Ksh. 24,000/semester, Dip: Ksh. 24,500/semester</p>
+        <p>Transform spaces into works of art! This course teaches you to design stunning interiors for homes, offices, and more, blending creativity with functionality.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master space planning, color theory, and material selection.</li>
+          <li>Use software like AutoCAD and SketchUp for 3D designs.</li>
+          <li>Create mood boards and client presentations.</li>
+          <li>Design sustainable and ergonomic interiors.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> With Kenya’s booming real estate and hospitality sectors, interior designers are in high demand to create inspiring spaces.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Interior Designer</li>
+          <li>Space Planner</li>
+          <li>Home Staging Expert</li>
+          <li>Design Consultant</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate/Diploma in 3D Animation</h3>
+        <p><strong>Duration:</strong> Cert: 12 Months | Dip: 18 Months | <strong>Fees:</strong> Cert: Ksh. 24,000/semester, Dip: Ksh. 24,000/semester</p>
+        <p>Bring stories to life in 3D! This course takes you into the thrilling world of animation, where you’ll create characters, worlds, and motion for films, games, and ads.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master 3D modeling, rigging, and animation with Blender or Maya.</li>
+          <li>Create realistic textures, lighting, and rendering effects.</li>
+          <li>Develop animated shorts and game assets.</li>
+          <li>Collaborate on real-world animation projects.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> The global demand for animation in entertainment, gaming, and advertising is skyrocketing, offering exciting career opportunities.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>3D Animator</li>
+          <li>Game Artist</li>
+          <li>Visual Effects Artist</li>
+          <li>Motion Designer</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Motion Graphics</h3>
+        <p><strong>Duration:</strong> 6 Months | <strong>Fees:</strong> Ksh. 24,000/semester</p>
+        <p>Make visuals dance! This course teaches you to create dynamic motion graphics for videos, ads, and social media, blending design with animation.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master Adobe After Effects for motion design.</li>
+          <li>Create animated logos, titles, and promotional videos.</li>
+          <li>Integrate graphics with live-action footage.</li>
+          <li>Build a showreel to impress clients.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Motion graphics are essential for engaging digital content, with high demand in marketing and media industries.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Motion Graphics Designer</li>
+          <li>Video Editor</li>
+          <li>Social Media Content Creator</li>
+          <li>Freelance Animator</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Digital Photography</h3>
+        <p><strong>Duration:</strong> 6 Months | <strong>Fees:</strong> Ksh. 24,000/semester</p>
+        <p>Capture the world through your lens! This course teaches you to take stunning photos for events, brands, and art, mastering both technical and creative skills.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master camera settings, lighting, and composition.</li>
+          <li>Edit photos with Adobe Lightroom and Photoshop.</li>
+          <li>Shoot for events, portraits, and commercial projects.</li>
+          <li>Build a professional photography portfolio.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Photography is a versatile skill, with demand in media, advertising, and event management, plus freelance opportunities.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Professional Photographer</li>
+          <li>Photo Editor</li>
+          <li>Event Photographer</li>
+          <li>Stock Photography Contributor</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Video Production</h3>
+        <p><strong>Duration:</strong> 9 Months | <strong>Fees:</strong> Ksh. 22,000/semester</p>
+        <p>Create cinematic masterpieces! This course dives into video production, teaching you to shoot, edit, and produce professional videos for film, ads, and online platforms.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master video shooting techniques with professional cameras.</li>
+          <li>Edit videos using Adobe Premiere Pro and Final Cut Pro.</li>
+          <li>Create storyboards and plan video projects.</li>
+          <li>Produce commercials, music videos, and short films.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Video content dominates marketing and entertainment, creating endless opportunities for skilled videographers.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Videographer</li>
+          <li>Video Editor</li>
+          <li>Content Producer</li>
+          <li>Film Production Assistant</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Video Production & Photography</h3>
+        <p><strong>Duration:</strong> 12 Months | <strong>Fees:</strong> Ksh. 24,000/semester</p>
+        <p>Be a double threat in visual storytelling! This course combines photography and video production, making you a versatile creative for any project.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master photography and videography techniques.</li>
+          <li>Edit photos and videos with industry-standard software.</li>
+          <li>Produce cohesive visual content for brands and events.</li>
+          <li>Build a dual-skill portfolio for diverse clients.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Combining both skills makes you highly marketable in media, advertising, and event industries.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Multimedia Content Creator</li>
+          <li>Event Media Specialist</li>
+          <li>Commercial Photographer/Videographer</li>
+          <li>Freelance Visual Storyteller</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in 3D Epoxy</h3>
+        <p><strong>Duration:</strong> 3 Months | <strong>Fees:</strong> Ksh. 24,500/semester</p>
+        <p>Create glossy, durable art with 3D epoxy! This unique course teaches you to craft stunning resin-based designs for floors, furniture, and decor.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master epoxy resin application and curing techniques.</li>
+          <li>Create 3D designs for flooring and furniture.</li>
+          <li>Work with pigments, glitters, and embeds for unique effects.</li>
+          <li>Start your own epoxy design business.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Epoxy art is a growing trend in interior design and decor, offering niche entrepreneurial opportunities.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Epoxy Artist</li>
+          <li>Interior Decor Specialist</li>
+          <li>Furniture Designer</li>
+          <li>Epoxy Business Owner</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Corporate Identity & Vehicle Branding</h3>
+        <p><strong>Duration:</strong> 3 Months | <strong>Fees:</strong> Ksh. 18,500</p>
+        <p>Make brands unforgettable! This course teaches you to design corporate identities and vehicle wraps that turn heads and boost brand visibility.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Design logos, business cards, and corporate stationery.</li>
+          <li>Create eye-catching vehicle wraps and signage.</li>
+          <li>Master branding principles and client collaboration.</li>
+          <li>Build a portfolio of corporate design projects.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Branding is critical for businesses to stand out, creating demand for designers who can craft cohesive identities.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Branding Designer</li>
+          <li>Vehicle Wrap Specialist</li>
+          <li>Corporate Identity Consultant</li>
+          <li>Freelance Brand Designer</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Architectural Visualization</h3>
+        <p><strong>Duration:</strong> 9 Months | <strong>Fees:</strong> Ksh. 24,500/semester</p>
+        <p>Bring buildings to life before they’re built! This course teaches you to create photorealistic 3D renderings of architectural designs for clients and developers.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master 3D rendering with software like Lumion and 3ds Max.</li>
+          <li>Create realistic architectural visualizations and walkthroughs.</li>
+          <li>Work with architects to visualize designs.</li>
+          <li>Produce high-quality renders for presentations.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Architectural visualization is in high demand in real estate and construction, helping clients see projects before completion.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Architectural Visualizer</li>
+          <li>3D Rendering Artist</li>
+          <li>Real Estate Marketing Specialist</li>
+          <li>Freelance Visualizer</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enroll Form Section -->
+  <section id="enroll">
+    <h2>Ready to Create Your Masterpiece?</h2>
+    <form class="enroll-form" action="mailto:info@rhema.co.ke" method="post" enctype="text/plain">
+      <div class="form-group">
+        <label for="full-name">Full Names</label>
+        <input type="text" id="full-name" name="Full_Name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="Email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone No.</label>
+        <input type="tel" id="phone" name="Phone" pattern="[0-9]{10,12}" placeholder="e.g., 0725122222" required>
+      </div>
+      <div class="form-group">
+        <label for="study-mode">Mode of Study</label>
+        <select id="study-mode" name="Study_Mode" required>
+          <option value="">Select Mode</option>
+          <option value="Full-time">Full Time</option>
+          <option value="Part-time">Part Time</option>
+          <option value="Evening">Evenings</option>
+          <option value="Online">Online</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input type="submit" value="Enroll Now">
+      </div>
+    </form>
+    <a href="../fees.html" class="fees-link">Click here for a full list of Courses and Fees Structure</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h2>Contact Us</h2>
+      <div class="contact-info">
+        <p>Rhema Institute – Kiambu Campus<br>
+        2nd Floor, Twiga Building, Near Main Stage, Kiambu Town, Kenya</p>
+        <p>📞 <a href="tel:+254725122222" aria-label="Call 0725 122 222">0725 122 222</a> | <a href="tel:+254701344449" aria-label="Call 0701 344 449">0701 344 449</a></p>
+        <p>📧 <a href="mailto:info@rhema.co.ke" aria-label="Email Rhema Institute">info@rhema.co.ke</a></p>
+        <p>🌐 <a href="https://facebook.com/rhema.institute" target="_blank" rel="noopener" aria-label="Visit our Facebook page">Facebook</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Icon -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/254725122222?text=Hello!%20I%27m%20interested%20in%20learning%20more%20about%20Rhema%20Institute%20courses." target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+    </a>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close hamburger menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.textContent = '☰';
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

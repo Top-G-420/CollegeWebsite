@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business & Management Courses - Rhema Institute</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../img/Rhema.jpg">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover Business & Management courses at Rhema Institute, including Management, Marketing, Finance, and more. Lead with skills for a thriving career!">
+  <meta name="keywords" content="Rhema Institute, Kiambu, Business courses, Management courses, Marketing, Finance, Kenya education">
+  <meta name="author" content="Rhema Institute">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="Business & Management Courses - Rhema Institute">
+  <meta property="og:description" content="Join Rhema Institute’s Business & Management programs in Kiambu to master skills in Management, Marketing, Finance, and more.">
+  <meta property="og:image" content="img/Rhema.jpg">
+  <meta property="og:url" content="https://www.rhema.co.ke/courses/Business">
+  <meta property="og:type" content="website">
+  <!-- Twitter Card -->
+  <meta name="twitter:title" content="Business & Management Courses - Rhema Institute">
+  <meta name="twitter:description" content="Launch your career with Rhema Institute’s Business & Management courses in Kiambu, Kenya.">
+  <meta name="twitter:image" content="img/Rhema.jpg">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* Offer Banner */
+    .offer-banner {
+      background: #e12e34;
+      color: #ffffff;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1001;
+    }
+
+    .offer-slider {
+      display: inline-block;
+      animation: slideOffers 15s linear infinite;
+    }
+
+    .offer-item {
+      display: inline-block;
+      margin: 0 40px;
+    }
+
+    @keyframes slideOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 40px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu li {
+      position: relative;
+    }
+
+    .nav-menu li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .nav-menu li a:hover {
+      color: #e12e34;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #e12e34;
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(0, 0, 0, 0.95);
+      list-style: none;
+      padding: 10px 0;
+      min-width: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      z-index: 1000;
+    }
+
+    .nav-menu li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown li {
+      padding: 10px 20px;
+    }
+
+    .dropdown li a {
+      font-size: 1rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .dropdown li a:hover {
+      color: #e12e34;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      z-index: 1002;
+    }
+
+    /* Hero Section */
+    header {
+      position: relative;
+      height: calc(100vh - 80px);
+      width: 100%;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+
+    .hero-slideshow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: slideShow 15s infinite;
+      transform: scale(1.1);
+    }
+
+    .hero-slide:nth-child(1) {
+      background-image: url('../img/Business.jpg');
+      animation-delay: 0s;
+    }
+
+    .hero-slide:nth-child(2) {
+      background-image: url('../img/Business.jpg');
+      animation-delay: 5s;
+    }
+
+    .hero-slide:nth-child(3) {
+      background-image: url('../img/Business.jpg');
+      animation-delay: 10s;
+    }
+
+    @keyframes slideShow {
+      0% { opacity: 0; transform: scale(1.1); }
+      10% { opacity: 1; transform: scale(1); }
+      33.33% { opacity: 1; transform: scale(1); }
+      43.33% { opacity: 0; transform: scale(1.1); }
+      100% { opacity: 0; }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #e12e34;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Courses Section */
+    #courses {
+      padding: 80px 20px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    #courses h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: left;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .course-card h3 {
+      font-size: 1.8rem;
+      color: #00aae8;
+      margin-bottom: 15px;
+    }
+
+    .course-card p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .course-card ul {
+      list-style: none;
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .course-card ul li {
+      position: relative;
+      margin-bottom: 10px;
+      padding-left: 25px;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .course-card ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #00aae8;
+      font-weight: bold;
+    }
+
+    /* Enroll Form Section */
+    #enroll {
+      padding: 80px 20px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    #enroll h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .enroll-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .form-group input[type="submit"] {
+      background: #e12e34;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .form-group input[type="submit"]:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    .fees-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #e12e34;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .fees-link:hover {
+      color: #00aae8;
+    }
+
+    /* WhatsApp Icon */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1002;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content h2 {
+      font-size: 2rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: #e12e34;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #00aae8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 40px);
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding-top: 60px;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+
+      .nav-menu li a {
+        font-size: 1.5rem;
+      }
+
+      .dropdown {
+        position: static;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0;
+      }
+
+      .dropdown li {
+        padding: 10px 0;
+      }
+
+      .nav-menu li:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      #courses h2,
+      #enroll h2 {
+        font-size: 2rem;
+      }
+
+      .course-card h3 {
+        font-size: 1.5rem;
+      }
+
+      .course-card p,
+      .course-card ul li {
+        font-size: 0.9rem;
+      }
+
+      .enroll-form {
+        padding: 20px;
+      }
+
+      .offer-banner {
+        font-size: 0.8rem;
+      }
+
+      .whatsapp-float a {
+        width: 50px;
+        height: 50px;
+      }
+
+      .whatsapp-float img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offer Banner -->
+  <div class="offer-banner">
+    <div class="offer-slider">
+      <span class="offer-item">Business Management Diploma – Ksh. 18,000/semester: Lead with Confidence!</span>
+      <span class="offer-item">Sales & Marketing Course – Ksh. 18,000/semester: Master the Art of Selling!</span>
+      <span class="offer-item">Flexible Study Modes: Full-Time, Part-Time, Evening, or Online!</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="../index.html" class="logo" aria-label="Rhema Institute Home">
+        <img src="../img/Rhema.jpg" alt="Rhema Institute Logo">
+      </a>
+      <span class="hamburger" aria-label="Toggle navigation menu">☰</span>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li>
+          <a href="#courses" aria-current="page">Courses</a>
+          <ul class="dropdown">
+            <li><a href="../courses/Web.html">Web, Computer & IT Courses</a></li>
+            <li><a href="../courses/Cyber.html">Cyber Security</a></li>
+            <li><a href="../courses/Data.html">Data & Analytics</a></li>
+            <li><a href="../courses/Design.html">Design & Creative Media</a></li>
+            <li><a href="../courses/Business.html">Business & Management</a></li>
+            <li><a href="../courses/Eng.html">Technical & Engineering</a></li>
+          </ul>
+        </li>
+        <li><a href="../fees.html">Fee Structure</a></li>
+        <li><a href="../register.html">Register</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="hero-slideshow">
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Lead the Future with Business & Management</h1>
+        <p>Master Management, Marketing, Finance, and more to become a game-changer in the business world!</p>
+        <a href="../register.html" class="cta-button">Enroll Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Courses Section -->
+  <section id="courses">
+    <h2>Business & Management: Empower Your Leadership!</h2>
+    <div class="course-grid">
+      <div class="course-card">
+        <h3>Certificate/Diploma in Business Management</h3>
+        <p><strong>Duration:</strong> Cert: 12 Months | Dip: 2 Years | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Ready to run the show? This course turns you into a strategic leader who can steer businesses to success. From startups to multinationals, you’ll learn to make bold decisions that drive growth.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Develop business plans and strategies for growth.</li>
+          <li>Master leadership and team management skills.</li>
+          <li>Understand financial management and budgeting.</li>
+          <li>Analyze market trends to make data-driven decisions.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Businesses in Kenya and globally need savvy managers to navigate competition and innovation. This course prepares you to lead with confidence.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Business Manager</li>
+          <li>Entrepreneur</li>
+          <li>Operations Manager</li>
+          <li>Corporate Strategist</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate/Diploma in Sales & Marketing</h3>
+        <p><strong>Duration:</strong> Cert: 12 Months | Dip: 18 Months | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Become a marketing rockstar! This course teaches you how to sell anything to anyone, from crafting killer campaigns to closing deals like a pro.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Create impactful marketing strategies and campaigns.</li>
+          <li>Master sales techniques and customer psychology.</li>
+          <li>Leverage digital marketing tools like SEO and social media.</li>
+          <li>Analyze market research to target the right audience.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> In a competitive market, companies rely on skilled marketers to boost sales and brand visibility, making this a high-demand field.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Marketing Manager</li>
+          <li>Sales Executive</li>
+          <li>Digital Marketing Specialist</li>
+          <li>Brand Manager</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate/Diploma in Banking & Finance</h3>
+        <p><strong>Duration:</strong> Cert: 9 Months | Dip: 2 Years | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Unlock the secrets of money management! This course dives into the fast-paced world of banking and finance, equipping you to handle investments, loans, and more.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Understand banking operations and financial systems.</li>
+          <li>Analyze investments and manage financial portfolios.</li>
+          <li>Master accounting principles and financial reporting.</li>
+          <li>Navigate regulations in the finance industry.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Kenya’s growing financial sector needs experts to manage wealth and drive economic growth, offering lucrative career opportunities.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Bank Officer</li>
+          <li>Financial Analyst</li>
+          <li>Investment Advisor</li>
+          <li>Accountant</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Diploma in Human Resource Management</h3>
+        <p><strong>Duration:</strong> 2 Years | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Be the heart of any organization! This course trains you to recruit, train, and inspire teams, creating workplaces where people thrive.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master recruitment and talent management strategies.</li>
+          <li>Develop employee training and development programs.</li>
+          <li>Understand labor laws and workplace policies.</li>
+          <li>Resolve conflicts and foster a positive work culture.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Every company needs HR experts to build strong teams, making this a versatile and in-demand skill set.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>HR Manager</li>
+          <li>Talent Acquisition Specialist</li>
+          <li>Employee Relations Officer</li>
+          <li>Training Coordinator</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Diploma in Community Development & Social Work</h3>
+        <p><strong>Duration:</strong> 2 Years | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Make a difference in the world! This course empowers you to uplift communities through impactful projects and social initiatives.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Design and manage community development projects.</li>
+          <li>Address social issues like poverty and education access.</li>
+          <li>Collaborate with NGOs and government agencies.</li>
+          <li>Advocate for social justice and community welfare.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> With growing focus on sustainable development, social workers are vital for creating positive change in Kenya and beyond.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Community Development Officer</li>
+          <li>Social Worker</li>
+          <li>NGO Project Coordinator</li>
+          <li>Advocacy Specialist</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Diploma in Procurement & Logistics</h3>
+        <p><strong>Duration:</strong> 2 Years | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Keep the world moving! This course teaches you to manage supply chains and procurement processes, ensuring businesses run smoothly.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master procurement strategies and supplier negotiations.</li>
+          <li>Optimize logistics and supply chain operations.</li>
+          <li>Understand inventory management and cost control.</li>
+          <li>Navigate international trade and customs regulations.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> As Kenya’s trade and e-commerce sectors grow, logistics experts are in high demand to streamline operations.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Procurement Officer</li>
+          <li>Logistics Manager</li>
+          <li>Supply Chain Analyst</li>
+          <li>Warehouse Manager</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate/Diploma in Front Office Operations</h3>
+        <p><strong>Duration:</strong> Cert: 9 Months | Dip: 2 Years | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Be the face of any business! This course trains you to manage front desks with professionalism, creating lasting first impressions.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master customer service and communication skills.</li>
+          <li>Handle bookings, inquiries, and administrative tasks.</li>
+          <li>Use office software for scheduling and record-keeping.</li>
+          <li>Manage guest relations in hospitality settings.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Front office roles are critical in hospitality, corporate, and service industries, offering quick employability.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Front Desk Officer</li>
+          <li>Hotel Receptionist</li>
+          <li>Guest Relations Manager</li>
+          <li>Office Coordinator</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Customer Service</h3>
+        <p><strong>Duration:</strong> 12 Months | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Turn customers into fans! This course teaches you to deliver exceptional service, building loyalty and driving business success.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Develop top-tier communication and problem-solving skills.</li>
+          <li>Handle customer complaints with empathy and efficiency.</li>
+          <li>Use CRM tools to track customer interactions.</li>
+          <li>Create positive customer experiences across industries.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Customer service is the backbone of any business, with high demand for skilled professionals in retail, hospitality, and tech.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Customer Service Representative</li>
+          <li>Call Center Agent</li>
+          <li>Client Relations Manager</li>
+          <li>Service Quality Supervisor</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Certificate in Office Administration</h3>
+        <p><strong>Duration:</strong> 12 Months | <strong>Fees:</strong> Ksh. 18,000/semester</p>
+        <p>Run the show behind the scenes! This course equips you to keep offices organized and efficient, making you indispensable.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master office management and administrative processes.</li>
+          <li>Use software for document management and scheduling.</li>
+          <li>Coordinate meetings, events, and office logistics.</li>
+          <li>Develop professional communication and report-writing skills.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Every organization needs skilled administrators to ensure smooth operations, offering stable career opportunities.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Office Administrator</li>
+          <li>Executive Assistant</li>
+          <li>Administrative Coordinator</li>
+          <li>Office Manager</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>Diploma in Project Management</h3>
+        <p><strong>Duration:</strong> 18 Months | <strong>Fees:</strong> Ksh. 24,500/semester</p>
+        <p>Lead projects to success! This course teaches you to plan, execute, and deliver projects on time and within budget, no matter the industry.</p>
+        <p><strong>What You’ll Learn:</strong></p>
+        <ul>
+          <li>Master project planning, scheduling, and budgeting.</li>
+          <li>Use tools like MS Project and Trello for project tracking.</li>
+          <li>Manage risks and stakeholder communications.</li>
+          <li>Lead teams to achieve project goals efficiently.</li>
+        </ul>
+        <p><strong>Why It’s Important:</strong> Project managers are in high demand across industries like construction, IT, and NGOs, driving impactful outcomes.</p>
+        <p><strong>Career Paths:</strong></p>
+        <ul>
+          <li>Project Manager</li>
+          <li>Program Coordinator</li>
+          <li>Operations Planner</li>
+          <li>Consultant</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enroll Form Section -->
+  <section id="enroll">
+    <h2>Ready to Lead with Confidence?</h2>
+    <form class="enroll-form" action="mailto:info@rhema.co.ke" method="post" enctype="text/plain">
+      <div class="form-group">
+        <label for="full-name">Full Names</label>
+        <input type="text" id="full-name" name="Full_Name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="Email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone No.</label>
+        <input type="tel" id="phone" name="Phone" pattern="[0-9]{10,12}" placeholder="e.g., 0725122222" required>
+      </div>
+      <div class="form-group">
+        <label for="study-mode">Mode of Study</label>
+        <select id="study-mode" name="Study_Mode" required>
+          <option value="">Select Mode</option>
+          <option value="Full-time">Full Time</option>
+          <option value="Part-time">Part Time</option>
+          <option value="Evening">Evenings</option>
+          <option value="Online">Online</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input type="submit" value="Enroll Now">
+      </div>
+    </form>
+    <a href="../fees.html" class="fees-link">Click here for a full list of Courses and Fees Structure</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h2>Contact Us</h2>
+      <div class="contact-info">
+        <p>Rhema Institute – Kiambu Campus<br>
+        2nd Floor, Twiga Building, Near Main Stage, Kiambu Town, Kenya</p>
+        <p>📞 <a href="tel:+254725122222" aria-label="Call 0725 122 222">0725 122 222</a> | <a href="tel:+254701344449" aria-label="Call 0701 344 449">0701 344 449</a></p>
+        <p>📧 <a href="mailto:info@rhema.co.ke" aria-label="Email Rhema Institute">info@rhema.co.ke</a></p>
+        <p>🌐 <a href="https://facebook.com/rhema.institute" target="_blank" rel="noopener" aria-label="Visit our Facebook page">Facebook</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Icon -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/254725122222?text=Hello!%20I%27m%20interested%20in%20learning%20more%20about%20Rhema%20Institute%20courses." target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+    </a>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close hamburger menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.textContent = '☰';
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

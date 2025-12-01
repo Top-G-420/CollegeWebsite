@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Rhema Institute</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/Rhema.jpg">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover Rhema Institute, a leading college in Kenya offering cutting-edge courses in Graphic Design, IT, Business, and more.">
+  <meta name="keywords" content="Rhema Institute, Kiambu, about us, Graphic Design, IT courses, Business Management, Kenya education">
+  <meta name="author" content="Rhema Institute">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="About Us - Rhema Institute">
+  <meta property="og:description" content="Learn about Rhema Institute’s world-class education, vibrant campus life, and innovative programs in Kiambu, Kenya.">
+  <meta property="og:image" content="img/Rhema.jpg">
+  <meta property="og:url" content="https://www.rhema.co.ke/about.html">
+  <meta property="og:type" content="website">
+  <!-- Twitter Card -->
+  <meta name="twitter:title" content="About Us - Rhema Institute">
+  <meta name="twitter:description" content="Explore Rhema Institute’s dynamic learning environment and top-tier courses in Kiambu, Kenya.">
+  <meta name="twitter:image" content="img/Rhema.jpg">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* Offer Banner */
+    .offer-banner {
+      background: #e12e34;
+      color: #ffffff;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1001;
+    }
+
+    .offer-slider {
+      display: inline-block;
+      animation: slideOffers 15s linear infinite;
+    }
+
+    .offer-item {
+      display: inline-block;
+      margin: 0 40px;
+    }
+
+    @keyframes slideOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 40px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu li {
+      position: relative;
+    }
+
+    .nav-menu li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .nav-menu li a:hover {
+      color: #e12e34;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #e12e34;
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(0, 0, 0, 0.95);
+      list-style: none;
+      padding: 10px 0;
+      min-width: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      z-index: 1000;
+    }
+
+    .nav-menu li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown li {
+      padding: 10px 20px;
+    }
+
+    .dropdown li a {
+      font-size: 1rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .dropdown li a:hover {
+      color: #e12e34;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      z-index: 1002;
+    }
+
+    /* About Section */
+    #about {
+      padding: 80px 20px;
+      background: #f9f9f9;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    #about h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .about-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: left;
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .about-content p {
+      margin-bottom: 20px;
+    }
+
+    .about-content h3 {
+      font-size: 1.8rem;
+      color: #00aae8;
+      margin: 30px 0 15px;
+    }
+
+    .image-wrap {
+      float: right;
+      margin: 0 0 20px 20px;
+      max-width: 400px;
+    }
+
+    .image-wrap img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-content ul {
+      list-style: none;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .about-content ul li {
+      position: relative;
+      margin-bottom: 10px;
+      padding-left: 25px;
+    }
+
+    .about-content ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #00aae8;
+      font-weight: bold;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #e12e34;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    /* WhatsApp Icon */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1002;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content h2 {
+      font-size: 2rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: #e12e34;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #00aae8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 40px);
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding-top: 60px;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+
+      .nav-menu li a {
+        font-size: 1.5rem;
+      }
+
+      .dropdown {
+        position: static;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0;
+      }
+
+      .dropdown li {
+        padding: 10px 0;
+      }
+
+      .nav-menu li:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      #about h2 {
+        font-size: 2rem;
+      }
+
+      .about-content {
+        font-size: 1rem;
+      }
+
+      .about-content h3 {
+        font-size: 1.5rem;
+      }
+
+      .image-wrap {
+        float: none;
+        margin: 0 auto 20px;
+        max-width: 100%;
+      }
+
+      .offer-banner {
+        font-size: 0.8rem;
+      }
+
+      .whatsapp-float a {
+        width: 50px;
+        height: 50px;
+      }
+
+      .whatsapp-float img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offer Banner -->
+  <div class="offer-banner">
+    <div class="offer-slider">
+      <span class="offer-item">Graphic Design Course – Ksh. 6,000/month: Master CorelDraw, Photoshop, and more!</span>
+      <span class="offer-item">3D Animation Course – Ksh. 8,000/month: Learn 3D Modeling, Animation, and Rendering!</span>
+      <span class="offer-item">Flexible Fee Payment: Pay monthly or per semester!</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="logo" aria-label="Rhema Institute Home">
+        <img src="img/Rhema.jpg" alt="Rhema Institute Logo">
+      </a>
+      <span class="hamburger" aria-label="Toggle navigation menu">☰</span>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li>
+          <a href="#courses">Courses</a>
+          <ul class="dropdown">
+            <li><a href="courses/Web.html">Web, Computer & IT Courses</a></li>
+            <li><a href="courses/Cyber.html">Cyber Security</a></li>
+            <li><a href="courses/Data.html">Data & Analytics</a></li>
+            <li><a href="courses/Design.html">Design & Creative Media</a></li>
+            <li><a href="courses/Business.html">Business & Management</a></li>
+            <li><a href="courses/Eng.html">Technical & Engineering</a></li>
+          </ul>
+        </li>
+        <li><a href="fees.html" aria-current="page">Fee Structure</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>Discover Rhema Institute: Your Launchpad to Success!</h2>
+    <div class="about-content">
+      <div class="image-wrap">
+        <img src="img/Why-choose-Rhema-Institute-1024x1024.jpg">
+      </div>
+      <p>Welcome to <strong>Rhema Institute</strong>, where dreams take flight and futures are forged! Nestled in the heart of Kiambu, Kenya, we’re not just a college—we’re a vibrant community that’s redefining education. From Graphic Design to Cyber Security, Interior Design to Business Management, our cutting-edge programs are designed to ignite your passion and equip you with skills that make the world take notice.</p>
+
+      <h3>Why Rhema Rocks?</h3>
+      <p>Picture this: a campus buzzing with energy, where creativity thrives, and every student is empowered to shine. Here’s why Rhema Institute is your ultimate choice:</p>
+      <ul>
+        <li><strong>Vibrant Campus Vibes</strong>: Our serene Kiambu campus is a haven of inspiration, with friendly staff, high moral standards, and a welcoming atmosphere that feels like home.</li>
+        <li><strong>Top-Notch Facilities</strong>: Dive into learning with state-of-the-art computer labs, design studios, libraries, and recreational spaces that spark innovation and growth.</li>
+        <li><strong>Free 24/7 WiFi</strong>: Stay connected, research on the go, and collaborate seamlessly with our high-speed internet access for all students.</li>
+        <li><strong>World-Class Mentors</strong>: Learn from the best! Our faculty blends academic brilliance with real-world expertise, guiding you to excel in your field.</li>
+        <li><strong>Future-Ready Curriculum</strong>: Our courses are crafted to keep you ahead of the curve, blending the latest industry trends with hands-on skills that employers crave.</li>
+      </ul>
+
+      <h3>Life Beyond the Classroom</h3>
+      <p>At Rhema, learning doesn’t stop at lectures. Our campus is a playground for your passions:</p>
+      <ul>
+        <li><strong>Epic Extracurriculars</strong>: Join clubs for sports, arts, tech, or social impact. From talent shows to beauty pageants, there’s a stage for every star.</li>
+        <li><strong>Adventure Awaits</strong>: Embark on educational trips to iconic destinations, where you’ll explore real-world applications of your studies.</li>
+        <li><strong>Diverse Community</strong>: Connect with students from across Kenya and beyond, sharing ideas and perspectives that broaden your horizons.</li>
+      </ul>
+
+      <h3>Launch Your Career with Confidence</h3>
+      <p>We’re all about setting you up for success. Our robust placement and internship programs connect you with top companies, giving you a head start in your career. Workshops, career fairs, and industry partnerships ensure you’re ready to conquer the job market.</p>
+
+      <h3>Innovate and Create</h3>
+      <p>Got a big idea? Our research programs and cutting-edge labs are your playground. Collaborate with global institutions, push boundaries, and turn your visions into reality.</p>
+
+      <h3>Our Core Values</h3>
+      <p>At Rhema, we live by values that shape leaders:</p>
+      <ul>
+        <li><strong>Creativity & Innovation</strong>: Unleash your imagination and think outside the box.</li>
+        <li><strong>Excellence & Integrity</strong>: Strive for greatness with honesty and purpose.</li>
+        <li><strong>Job Creation & Self-Reliance</strong>: Build skills to create your own opportunities.</li>
+      </ul>
+      <div class="image-wrap">
+        <img src="img/Kiambu-campus-twiga-mart-building.jpg">
+      </div>       
+
+      <h3>Join the Rhema Revolution!</h3>     
+      <p>Choosing Rhema Institute isn’t just about picking a college—it’s about joining a movement. Here, you’ll grow, create, and soar to new heights in a dynamic environment that celebrates YOU. Ready to kickstart your journey to greatness?</p>
+      <p> Enroll today and let’s make magic happen!</p>
+      <a href="register.html" class="cta-button">Join Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h2>Contact Us</h2>
+      <div class="contact-info">
+        <p>Rhema Institute – Kiambu Campus<br>
+        2nd Floor, Twiga Building, Near Main Stage, Kiambu Town, Kenya</p>
+        <p>📞 <a href="tel:+254725122222" aria-label="Call 0725 122 222">0725 122 222</a> | <a href="tel:+254701344449" aria-label="Call 0701 344 449">0701 344 449</a></p>
+        <p>📧 <a href="mailto:info@rhema.co.ke" aria-label="Email Rhema Institute">info@rhema.co.ke</a></p>
+        <p>🌐 <a href="https://facebook.com/rhema.institute" target="_blank" rel="noopener" aria-label="Visit our Facebook page">Facebook</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Icon -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/254725122222?text=Hello!%20I%27m%20interested%20in%20learning%20more%20about%20Rhema%20Institute%20courses." target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+    </a>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close hamburger menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.textContent = '☰';
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

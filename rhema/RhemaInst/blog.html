@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Rhema Institute</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/Rhema.jpg">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore insightful articles on education, career growth, and marketable courses at Rhema Institute’s blog.">
+  <meta name="keywords" content="Rhema Institute, Kiambu, education blog, career guidance, marketable courses, Kenya education">
+  <meta name="author" content="Rhema Institute">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="Blog - Rhema Institute">
+  <meta property="og:description" content="Read about 3D animation colleges, short courses, career objectives, and RIASEC career guidance at Rhema Institute’s blog.">
+  <meta property="og:image" content="img/Rhema.jpg">
+  <meta property="og:url" content="https://www.rhema.co.ke/blog.html">
+  <meta property="og:type" content="website">
+  <!-- Twitter Card -->
+  <meta name="twitter:title" content="Blog - Rhema Institute">
+  <meta name="twitter:description" content="Discover tips on education and career growth at Rhema Institute’s blog in Kiambu, Kenya.">
+  <meta name="twitter:image" content="img/Rhema.jpg">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* Offer Banner */
+    .offer-banner {
+      background: #e12e34;
+      color: #ffffff;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1001;
+    }
+
+    .offer-slider {
+      display: inline-block;
+      animation: slideOffers 15s linear infinite;
+    }
+
+    .offer-item {
+      display: inline-block;
+      margin: 0 40px;
+    }
+
+    @keyframes slideOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 40px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu li {
+      position: relative;
+    }
+
+    .nav-menu li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .nav-menu li a:hover {
+      color: #e12e34;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #e12e34;
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(0, 0, 0, 0.95);
+      list-style: none;
+      padding: 10px 0;
+      min-width: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      z-index: 1000;
+    }
+
+    .nav-menu li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown li {
+      padding: 10px 20px;
+    }
+
+    .dropdown li a {
+      font-size: 1rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .dropdown li a:hover {
+      color: #e12e34;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      z-index: 1002;
+    }
+
+    /* Blog List Section */
+    #blog-list {
+      padding: 80px 20px;
+      background: #f9f9f9;
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    #blog-list h1 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 40px;
+    }
+
+    .blog-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .blog-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+      text-align: left;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-preview {
+      padding: 20px;
+    }
+
+    .blog-preview h2 {
+      font-size: 1.8rem;
+      color: #00aae8;
+      margin-bottom: 10px;
+    }
+
+    .blog-preview p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #e12e34;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .read-more:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    /* Blog Article Section */
+    #blog-article {
+      display: none;
+      padding: 80px 20px;
+      background: #ffffff;
+      min-height: 100vh;
+    }
+
+    #blog-article.active {
+      display: block;
+    }
+
+    .article-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .article-content h2 {
+      font-size: 2.8rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .article-content p {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .article-content ul {
+      list-style: none;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .article-content ul li {
+      position: relative;
+      margin-bottom: 15px;
+      padding-left: 25px;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .article-content ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #00aae8;
+      font-weight: bold;
+    }
+
+    .image-wrap {
+      float: left;
+      margin: 0 20px 20px 0;
+      max-width: 300px;
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-wrap-right {
+      float: right;
+      margin: 0 0 20px 20px;
+      max-width: 300px;
+    }
+
+    .image-wrap-right img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .article-content a {
+      color: #e12e34;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .article-content a:hover {
+      color: #00aae8;
+    }
+
+    .back-button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #e12e34;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 30px;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .back-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(225, 46, 52, 0.5);
+      background: #7d0c08;
+    }
+
+    /* WhatsApp Icon */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1002;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content h2 {
+      font-size: 2rem;
+      color: #00aae8;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-info a {
+      color: #e12e34;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #00aae8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 40px);
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding-top: 60px;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+
+      .nav-menu li a {
+        font-size: 1.5rem;
+      }
+
+      .dropdown {
+        position: static;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0;
+      }
+
+      .dropdown li {
+        padding: 10px 0;
+      }
+
+      .nav-menu li:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      #blog-list h1,
+      .article-content h2 {
+        font-size: 2rem;
+      }
+
+      .blog-card img {
+        height: 150px;
+      }
+
+      .blog-preview h2 {
+        font-size: 1.5rem;
+      }
+
+      .blog-preview p,
+      .article-content p,
+      .article-content ul li {
+        font-size: 0.9rem;
+      }
+
+      .image-wrap,
+      .image-wrap-right {
+        float: none;
+        margin: 0 auto 20px;
+        max-width: 100%;
+      }
+
+      .offer-banner {
+        font-size: 0.8rem;
+      }
+
+      .whatsapp-float a {
+        width: 50px;
+        height: 50px;
+      }
+
+      .whatsapp-float img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offer Banner -->
+  <div class="offer-banner" id="offer-banner">
+    <div class="offer-slider">
+      <span class="offer-item">Enroll in our Marketable Short Courses – Start Today!</span>
+      <span class="offer-item">Explore Career Guidance with RIASEC – Find Your Path!</span>
+      <span class="offer-item">Join Rhema Institute – Kiambu’s Premier Tech Institute!</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="logo" aria-label="Rhema Institute Home">
+        <img src="img/Rhema.jpg" alt="Rhema Institute Logo">
+      </a>
+      <span class="hamburger" aria-label="Toggle navigation menu">☰</span>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li>
+          <a href="#">Courses</a>
+          <ul class="dropdown">
+            <li><a href="courses/Web.html">Web, Computer & IT Courses</a></li>
+            <li><a href="courses/Cyber.html">Cyber Security</a></li>
+            <li><a href="courses/Data.html">Data & Analytics</a></li>
+            <li><a href="courses/Design.html">Design & Creative Media</a></li>
+            <li><a href="courses/Business.html">Business & Management</a></li>
+            <li><a href="courses/Eng.html">Technical & Engineering</a></li>
+          </ul>
+        </li>
+        <li><a href="fees.html">Fee Structure</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="blog.html" aria-current="page">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Blog List Section -->
+  <section id="blog-list">
+    <h1>Explore Our Insights</h1>
+    <div class="blog-grid">
+      <!-- Blog Post 1: 10 Best 3D Animation Colleges -->
+      <div class="blog-card">
+        <img src="img/blog/Best-3D-Animation-Colleges-in-Kenya-1024x576.jpg" alt="3D Animation Studio">
+        <div class="blog-preview">
+          <h2>10 Best 3D Animation Colleges in Kenya 2025</h2>
+          <p>Discover the top institutions in Kenya offering cutting-edge 3D animation and digital media courses, including Rhema Institute’s premier programs.</p>
+          <a href="#" class="read-more" data-article="article1">Read More</a>
+        </div>
+      </div>
+
+      <!-- Blog Post 2: Short Courses that are Marketable -->
+      <div class="blog-card">
+        <img src="img/blog/Short-Courses-that-are-Marketable-in-Kenya.jpg" alt="Digital Skills Training">
+        <div class="blog-preview">
+          <h2>Short Courses that are Marketable in Kenya</h2>
+          <p>Boost your career with these 3-month short courses at Rhema Institute, from Digital Marketing to 3D Epoxy Flooring.</p>
+          <a href="#" class="read-more" data-article="article2">Read More</a>
+        </div>
+      </div>
+
+      <!-- Blog Post 3: Career Objective and Growth -->
+      <div class="blog-card">
+        
+        <div class="blog-preview">
+          <h2>Career Objectives and Growth</h2>
+          <p>Learn how to set career objectives and grow professionally with strategies like SWOT analysis and mentorship.</p>
+          <a href="#" class="read-more" data-article="article3">Read More</a>
+        </div>
+      </div>
+
+      <!-- Blog Post 4: RIASEC Career Guidance -->
+      <div class="blog-card">
+        
+        <div class="blog-preview">
+          <h2>RIASEC Career Guidance</h2>
+          <p>Discover your career path with the RIASEC model, aligning your personality with fulfilling professions.</p>
+          <a href="#" class="read-more" data-article="article4">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Article Section -->
+  <section id="blog-article">
+    <div class="article-content" id="article1" style="display: none;">
+      <h2>10 Best 3D Animation Colleges in Kenya 2025</h2>
+      <div class="image-wrap">
+        <img src="img/blog/Best-3D-Animation-Colleges-in-Kenya-1024x576.jpg">
+      </div>
+      <p>Kenya’s creative industry is booming, and 3D animation is at the forefront of digital media, film, and gaming. Here are the top 10 institutions in Kenya known for their exceptional courses in 3D animation, digital media, and related fields for 2025:</p>
+      <ul>
+        <li><strong>Rhema Institute – Kiambu Town</strong>: Rhema Institute leads with cutting-edge courses in 2D and 3D Animation, Motion Graphics, Digital Sculpting, Visual Effects, Camera Work, and Digital Media. Our programs are designed to equip you with industry-ready skills. <a href="fees.html">Click here for the fees structure</a>. Contact: <a href="tel:+254725122222">0725 122 222</a>.</li>
+        <li><strong>Kenya Institute of Mass Communication (KIMC)</strong>: KIMC offers programs in mass communication, including film and digital media, with a focus on practical skills. <a href="https://www.kimc.ac.ke" target="_blank" rel="noopener">Click here for more info</a>.</li>
+        <li><strong>Nairobi Institute of Technology (NIT)</strong>: NIT is renowned for graphic design courses, some of which include animation modules. <a href="https://www.nit.ac.ke" target="_blank" rel="noopener">Click here for more info</a>.</li>
+        <li><strong>Shang Tao Media Arts College</strong>: Specializes in 3D Animation, Graphic Design, Film Production, and Digital Media, offering hands-on training.</li>
+        <li><strong>Multimedia University of Kenya (MMU)</strong>: MMU’s programs in film production, animation, and multimedia are highly regarded for their modern approach.</li>
+        <li><strong>Africa Digital Media Institute (ADMI)</strong>: A leading institution for digital media, ADMI offers top-tier animation courses with industry connections.</li>
+        <li><strong>Technical University of Kenya (TUK)</strong>: Formerly Kenya Polytechnic, TUK provides technical courses, including IT and digital design.</li>
+        <li><strong>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</strong>: JKUAT’s IT and computer science programs include modules related to animation.</li>
+        <li><strong>University of Nairobi</strong>: The School of Arts and Design offers courses touching on digital media and animation.</li>
+        <li><strong>Zetech University</strong>: Known for its innovative programs, Zetech includes digital media and design courses with animation components.</li>
+      </ul>
+      <p>Join Rhema Institute to kickstart your career in 3D animation and become part of Kenya’s creative revolution!</p>
+      <a href="#" class="back-button">Back to Blog</a>
+    </div>
+
+    <div class="article-content" id="article2" style="display: none;">
+      <h2>Short Courses that are Marketable in Kenya</h2>
+      <div class="image-wrap-right">
+        <img src="img/blog/Short-Courses-that-are-Marketable-in-Kenya.jpg" alt="Digital Marketing Workshop">
+      </div>
+      <p>Enhancing your skills through short courses can significantly boost your career prospects in Kenya’s dynamic job market. At Rhema Institute, we offer a variety of three-month courses designed to equip you with in-demand competencies. Here are some of the most marketable short courses:</p>
+      <ul>
+        <li><strong>Digital Marketing</strong>: With businesses prioritizing online presence, this course covers SEO, social media, and email marketing. <a href="courses/Web">Click here for more info</a>.</li>
+        <li><strong>Graphic Design</strong>: Learn visual communication and create compelling designs for advertising and web. <a href="courses/Design">Read more</a>.</li>
+        <li><strong>Web Design and Web Programming</strong>: Build visually appealing, user-friendly websites in high demand. <a href="courses/Web">Read more</a>.</li>
+        <li><strong>Digital Photography and Videography</strong>: Master content creation for social media and marketing. <a href="courses/Design">Read more</a>.</li>
+        <li><strong>Computer Packages – Digital Literacy Skills</strong>: Gain essential skills in Microsoft Office and Google Workspace. <a href="courses/Web">Read more</a>.</li>
+        <li><strong>3D Epoxy Flooring</strong>: Learn to design and install stunning 3D epoxy floors. <a href="register.html">Enroll now at Rhema Institute</a>.</li>
+        <li><strong>CCTV Installation</strong>: Acquire skills to install and maintain CCTV systems for security. <a href="courses/Eng">Read more</a>.</li>
+        <li><strong>Cybersecurity</strong>: Protect data and systems with in-demand cybersecurity skills. <a href="courses/Cyber">Read more</a>.</li>
+        <li><strong>Customer Service</strong>: Essential skills for retail, hospitality, and telecom industries.</li>
+        <li><strong>Data Science and Analytics</strong>: Drive decisions with data analysis skills. <a href="courses/Data">Read more</a>.</li>
+        <li><strong>Coding and Programming</strong>: Learn Python, Java, or JavaScript for software development. <a href="courses/Web">Read more</a>.</li>
+        <li><strong>Entrepreneurship and Business Management</strong>: Start your own business with practical skills. <a href="courses/Business">Read more</a>.</li>
+        <li><strong>Videography</strong>: Create engaging video content for marketing. <a href="courses/Design">Read more</a>.</li>
+        <li><strong>Interior Design</strong>: Design stunning spaces (1-year or 2-year courses recommended). <a href="courses/Design">Read more</a>.</li>
+        <li><strong>Front Office</strong>: Learn languages like French or Spanish for international trade roles.</li>
+      </ul>
+      <p>Enroll at Rhema Institute to gain skills that open doors in Kenya’s job market!</p>
+      <a href="#" class="back-button">Back to Blog</a>
+    </div>
+
+    <div class="article-content" id="article3" style="display: none;">
+      <h2>Career Objective and Growth</h2>
+      <div class="image-wrap">
+        <img src="img/blog/Best-3D-Animation-Colleges-in-Kenya-1024x576.jpg" alt="Professional Development">
+      </div>
+      <p>A career is a lifelong journey of professional development and work-related experiences that provide opportunities for growth, skill development, and personal fulfillment. At Rhema Institute, we guide you to achieve your career goals. Here’s how to grow your career effectively:</p>
+      <ul>
+        <li><strong>SWOT Analysis</strong>: Analyze your Strengths, Weaknesses, Opportunities, and Threats to improve your skills and plan your career path.</li>
+        <li><strong>Invest in Learning</strong>: Continuously acquire new skills to stay competitive in the job market. Enroll in Rhema’s courses to gain in-demand skills.</li>
+        <li><strong>Value Relationships</strong>: Build connections with mentors and colleagues to gain insights and support for career advancement.</li>
+        <li><strong>Consult a Counsellor</strong>: Work with a career coach to stay focused and navigate challenges in your professional journey.</li>
+      </ul>
+      <p><strong>What is a Career Objective?</strong></p>
+      <p>A career objective is a statement outlining your desired career path and goals. It’s often included in resumes to show employers your ambitions and alignment with their roles. A strong career objective includes:</p>
+      <ul>
+        <li><strong>Job Title or Industry</strong>: E.g., “To become a software engineer.”</li>
+        <li><strong>Specific Goals</strong>: E.g., “Advance to a senior developer role.”</li>
+        <li><strong>Skills and Strengths</strong>: Highlight relevant expertise.</li>
+        <li><strong>Long-term Vision</strong>: Show your broader aspirations.</li>
+      </ul>
+      <p>Start your career journey with Rhema Institute’s courses and career guidance. <a href="register.html">Enroll now</a>!</p>
+      <a href="#" class="back-button">Back to Blog</a>
+    </div>
+
+    <div class="article-content" id="article4" style="display: none;">
+      <h2>RIASEC Career Guidance</h2>
+      <div class="image-wrap-right">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="Career Assessment">
+      </div>
+      <p>The RIASEC model helps Kenyan students and professionals find fulfilling careers by matching personality types to occupational themes. At Rhema Institute, we emphasize self-assessment to ensure you choose a self-satisfying job done with passion. Here are the seven RIASEC personality types:</p>
+      <ul>
+        <li><strong>Realistic (Doers)</strong>: Enjoy working with tools, machines, or animals, preferring practical tasks. Careers: Mechanic, Farmer. <a href="#">Read more</a>.</li>
+        <li><strong>Investigative (Thinkers)</strong>: Love solving scientific or logical problems in loosely structured settings. Careers: Scientist, Researcher. <a href="#">Read more</a>.</li>
+        <li><strong>Artistic (Creators)</strong>: Express creativity through art, music, or writing, valuing independence. Careers: Graphic Designer, Writer. <a href="courses/Design">Read more</a>.</li>
+        <li><strong>Social (Helpers)</strong>: Thrive in helping, teaching, or counseling roles, focusing on others’ welfare. Careers: Teacher, Nurse. <a href="#">Read more</a>.</li>
+        <li><strong>Enterprising (Persuaders)</strong>: Lead and influence, valuing power and status. Careers: Entrepreneur, Sales Manager. <a href="courses/Business">Read more</a>.</li>
+        <li><strong>Conventional (Organizers)</strong>: Excel in structured, data-driven tasks. Careers: Accountant, Data Analyst. <a href="courses/Data">Read more</a>.</li>
+        <li><strong>Adventuring</strong>: Thrive in physically demanding, competitive roles. Careers: Athlete, Police Officer. <a href="#">Read more</a>.</li>
+      </ul>
+      <p>Take a RIASEC test at Rhema Institute to find your ideal career path. <a href="register.html">Contact us to learn more</a>.</p>
+      <a href="#" class="back-button">Back to Blog</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-content">
+      <h2>Contact Us</h2>
+      <div class="contact-info">
+        <p>Rhema Institute – Kiambu Campus<br>
+        2nd Floor, Twiga Building, Near Main Stage, Kiambu Town, Kenya</p>
+        <p>📞 <a href="tel:+254725122222" aria-label="Call 0725 122 222">0725 122 222</a> | <a href="tel:+254701344449" aria-label="Call 0701 344 449">0701 344 449</a></p>
+        <p>📧 <a href="mailto:info@rhema.co.ke" aria-label="Email Rhema Institute">info@rhema.co.ke</a></p>
+        <p>🌐 <a href="https://facebook.com/rhema.institute" target="_blank" rel="noopener" aria-label="Visit our Facebook page">Facebook</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Icon -->
+  <div class="whatsapp-float" id="whatsapp-float">
+    <a href="https://wa.me/254725122222?text=Hello!%20I%27m%20interested%20in%20learning%20more%20about%20Rhema%20Institute%20courses." target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+    </a>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close hamburger menu when a nav link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.textContent = '☰';
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Read More and Back Button Functionality
+    const blogList = document.getElementById('blog-list');
+    const blogArticle = document.getElementById('blog-article');
+    const offerBanner = document.getElementById('offer-banner');
+    const navbar = document.getElementById('navbar');
+    const footer = document.getElementById('footer');
+    const whatsappFloat = document.getElementById('whatsapp-float');
+
+    document.querySelectorAll('.read-more').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const articleId = button.getAttribute('data-article');
+
+        // Hide all page elements
+        blogList.style.display = 'none';
+        offerBanner.style.display = 'none';
+        navbar.style.display = 'none';
+        footer.style.display = 'none';
+        whatsappFloat.style.display = 'none';
+
+        // Show article section and selected article
+        blogArticle.classList.add('active');
+        document.getElementById(articleId).style.display = 'block';
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.back-button').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // Hide article section and all articles
+        blogArticle.classList.remove('active');
+        document.querySelectorAll('.article-content').forEach(article => {
+          article.style.display = 'none';
+        });
+
+        // Show all page elements
+        blogList.style.display = 'block';
+        offerBanner.style.display = 'block';
+        navbar.style.display = 'block';
+        footer.style.display = 'block';
+        whatsappFloat.style.display = 'block';
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

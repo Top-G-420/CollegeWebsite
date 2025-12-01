@@ -1,0 +1,90 @@
+list of all Rhema Institute courses
+---
+
+### 🔹 **1. Computer & IT Courses**
+
+* **Computer Application Packages**
+* Certified Computer Proficiency Professional (CCPP)
+* Certificate in Information Technology
+* **Diploma in Information Technology (ICT)**
+* Certificate in Programming
+* **Diploma in Software Engineering**
+* **Diploma in Computer Science**
+* Certificate in CISCO Networking
+* Certificate in Cyber Security
+* **Diploma in Cyber Security**
+
+---
+
+### 🔹 **2. Data & Analytics**
+
+* Certificate in Data Science
+* **Diploma in Data Science**
+* Certificate in Data Analysis
+* **Diploma in Data Analysis**
+
+---
+
+### 🔹 **3. Design & Creative Media**
+
+* CorelDRAW
+* Adobe Illustrator
+* Adobe Photoshop
+* Adobe Indesign
+* Adobe Premiere
+* Soft Skills
+* Certificate in Graphic Design – Level I, II, III
+* **Diploma in Graphic Design**
+* Certificate in 3D Animation
+* **Diploma in 3D Animation**
+* Certificate in Motion Graphics
+* Certificate in Digital Photography
+* Certificate in Video Production
+* Certificate in Video Production & Photography
+* Certificate in 3D Epoxy
+* Certificate in Corporate Identity & Vehicle Branding
+* Certificate in Architectural Visualization
+* Motion Graphics
+* **Diploma in Interior Design**
+* Certificate in Interior Design
+
+---
+
+### 🔹 **4. Web & Digital Tech**
+
+* Certificate in Web Design
+* Certificate in Web Design & Programming
+* **Diploma in Web Design and Programming**
+* Digital Marketing
+* Certificate in Business Information Communication Technology (BICT)
+
+---
+
+### 🔹 **5. Business & Management**
+
+* Certificate in Business Management
+* **Diploma in Business Management**
+* Certificate in Sales & Marketing
+* **Diploma in Sales & Marketing**
+* Certificate in Customer Service
+* Certificate in Office Administration
+* Certificate in Front Office Operations
+* **Diploma in Front Office Operations**
+* Certificate in Banking & Finance
+* **Diploma in Banking & Finance**
+* Certificate in Procurement & Logistics
+* **Diploma in Procurement & Logistics**
+* Certificate in Community Development & Social Work
+* **Diploma in Community Dev’t & Social Work**
+* **Diploma in Human Resource Management**
+* **Diploma in Project Management**
+
+---
+
+### 🔹 **6. Technical & Engineering**
+
+* Computer Aided Design (ArchiCAD)
+* Computer Aided Design (AutoCAD)
+* Certificate in CCTV Installation
+* Mobile Phone Repair (Hardware & Software)
+

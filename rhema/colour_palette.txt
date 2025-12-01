@@ -1,0 +1,7 @@
+Blue:#00aae8,#05717e
+
+Red:#e12e34,#7d0c08
+
+Grey:#b2b2b2,#a9a9a9
+
+W/B:#ffffff,#000000
